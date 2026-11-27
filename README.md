@@ -1,1 +1,112 @@
-# HireShield-Smart_Career_-_Scam_Guard
+# 🛡️ HireShield — Smart Career & Scam Guard
+
+**HireShield** is a full-stack DBMS Capstone web application designed to help students and early-career engineers navigate their job and internship search safely and strategically. It combines an interactive application pipeline tracker, a fake internship scam detector, a role-based skill blind-spot analyzer, and curated job recommendations — all backed by a normalized MySQL relational database.
+
+---
+
+## ✨ Key Features
+
+- **📊 Career Command Center (Dashboard):** Visual analytics including a Pipeline Health Gauge, Application Status Donut Chart, animated KPI cards, and recent application activity.
+- **🛡️ Fake Internship Detector:** Analyzes job/internship listings against common scam red-flag patterns (unrealistic stipends, WhatsApp-only contacts, registration fees) to flag suspicious offers before you apply.
+- **👁️ Blind Spot Detector:** Compares your current technical skills against industry expectations for your target role (Frontend, Backend, Full Stack, ML Engineer, Data Scientist) to highlight missing skills.
+- **🔍 Job Recommendations:** Curated job and internship listings matched to your profile, with one-click tracking into your application pipeline.
+- **📋 Application Tracker:** Full CRUD tracker to manage applications across stages (`Applied`, `Interview`, `Offered`, `Rejected`) with status filters and next-step notes.
+- **🔐 Secure Authentication:** Role-ready JWT-based Signup and Login with profile management (college, branch, year, target role, skills, and resume link).
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React.js, Vite, React Router, Lucide React, Custom CSS (Modern Light SaaS Theme) |
+| **Backend** | Node.js, Express.js, JWT (`jsonwebtoken`), `bcryptjs`, `mysql2` |
+| **Database** | MySQL 8.0+ (Normalized Relational Schema, Constraints, Queries) |
+| **Documentation** | Graphviz (`er.dot`), ER Diagram (`er_diagram.png`), `DBMS_CONCEPTS.md` |
+
+---
+
+## 📁 Project Structure
+
+```text
+HireShield/
+├── database/
+│   ├── schema.sql          # DDL: Database & table definitions with PK/FK constraints
+│   ├── seed.sql            # Realistic sample dataset
+│   ├── sample_data.sql     # Additional test data
+│   └── queries_demo.sql    # Analytical & reporting SQL queries
+├── docs/
+│   ├── DBMS_CONCEPTS.md    # Normalization, ER modeling, and DBMS concepts
+│   ├── er.dot              # Graphviz ER diagram source
+│   └── er_diagram.png      # Rendered Entity-Relationship diagram
+├── server/
+│   ├── config/db.js        # MySQL connection pool configuration
+│   ├── middleware/auth.js  # JWT authentication middleware
+│   ├── routes/             # Modular REST API routes (auth, jobs, applications, etc.)
+│   ├── utils/              # Scam detection rules & profile helpers
+│   ├── .env.example        # Backend environment template
+│   └── server.js           # Express server entry point
+├── src/
+│   ├── components/         # Sidebar, ProtectedRoute
+│   ├── context/            # AuthContext for session management
+│   ├── hooks/              # Custom app state hooks
+│   ├── pages/              # Dashboard, Login, Signup, AppTracker, FakeDetector, BlindSpot, JobRecommendations
+│   ├── utils/api.js        # Frontend API client
+│   ├── App.jsx             # App routing & layout
+│   └── index.css           # Global styles, theme variables & animations
+├── index.html
+└── package.json
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Node.js** (v18 or higher)
+- **MySQL Server** (v8.0 or higher) & MySQL Workbench
+
+### 1. Database Setup
+1. Open **MySQL Workbench** and connect to your local MySQL instance.
+2. Open and execute `database/schema.sql` to create the database and tables.
+3. Open and execute `database/seed.sql` to populate the initial sample data.
+
+### 2. Environment Configuration
+Create `.env` files from the provided examples:
+
+- **Root folder (`.env`):**
+  ```env
+  VITE_API_URL=http://localhost:5000/api
+  ```
+- **Server folder (`server/.env`):**
+  Copy `server/.env.example` to `server/.env` and update your MySQL credentials (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) and `JWT_SECRET`.
+
+### 3. Run the Backend Server
+```bash
+cd server
+npm install
+npm start
+```
+The API server will start on `http://localhost:5000`.
+
+### 4. Run the Frontend App
+Open a new terminal in the root `HireShield` directory:
+```bash
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser.
+
+---
+
+## 🗄️ Database Design
+
+The relational schema is normalized to **3NF** to eliminate redundancy and maintain referential integrity via Primary Key, Foreign Key, and `UNIQUE` constraints. Refer to [`docs/DBMS_CONCEPTS.md`](docs/DBMS_CONCEPTS.md) and [`docs/er_diagram.png`](docs/er_diagram.png) for the complete ER model and SQL query demonstrations.
+
+---
+
+## 👤 Author
+
+**Yash Verma**  
+B.Tech CSE (AI & ML), K.R. Mangalam University  
+GitHub: [@yashverma886622-dot](https://github.com/yashverma886622-dot)#
